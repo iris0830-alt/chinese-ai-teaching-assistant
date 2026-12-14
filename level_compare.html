@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材比對資料庫／程度檢核</title><link rel="stylesheet" href="style.css"></head><body><header><h1>教材比對資料庫／程度檢核</h1><p>工具 04｜教師人工核對輔助</p></header><main>
+<section class="tool"><h2>教材程度比對檢核</h2><p>本工具提供教師初步檢核表，不會自動判定官方級別。請以國教院正式資源與實際學習者表現交叉確認。</p>
+<label>教材名稱／課次</label><input id="name" placeholder="例如：第二冊第五課 我打算搬家">
+<label>目標生詞</label><textarea id="words" placeholder="貼上生詞清單"></textarea>
+<label>目標語法</label><textarea id="grammar" placeholder="貼上語法點"></textarea>
+<label>預估程度</label><select id="level"><option>TBCL 1</option><option>TBCL 2</option><option selected>TBCL 3</option><option>TBCL 4</option><option>TBCL 5</option><option>TBCL 6</option><option>TBCL 7</option></select>
+<button onclick="go()">產生比對紀錄</button><button class="secondary" onclick="copyOut()">複製</button><div id="out" class="output"></div>
+</section>
+<section class="panel"><h2>官方參考入口</h2><ul>
+<li><a href="https://coct.naer.edu.tw/" target="_blank" rel="noopener">國家教育研究院：華語文語料庫與能力基準相關資源</a></li>
+<li><a href="https://www.naer.edu.tw/" target="_blank" rel="noopener">國家教育研究院官方網站</a></li>
+</ul><p class="note">請在官方資源中查核詞彙、語法及能力指標；此頁不宣稱與官方資料庫即時串接。</p></section>
+<p><a class="btn secondary" href="index.html">← 回首頁</a></p></main><footer>華語 AI 備課助手｜教學設計輔助工具</footer><script>function go(){out.innerText=`教材／課次：${name.value}\n目標生詞：${words.value}\n目標語法：${grammar.value}\n教師預估程度：${level.value}\n\n比對紀錄（請查核後填寫）：\n□ 生詞是否落在預估級別範圍\n□ 語法形式與功能是否符合級別\n□ 課文句長、篇章組織與任務認知負荷是否適切\n□ 是否包含尚未教過的詞彙／語法\n□ 是否有文化或語用背景負荷\n\n結論：待教師依國教院官方資源與學習者表現確認。`;}function copyOut(){navigator.clipboard?.writeText(out.innerText).then(()=>alert('已複製'));}</script></body></html>
